@@ -29,7 +29,7 @@ TIMEZONE = pytz.timezone("Europe/Dublin")
 
 claude_client = anthropic.Anthropic(api_key=CLAUDE_API_KEY)
 
-STATE_FILE = "state.json"
+STATE_FILE = "/data/state.json" if os.path.isdir("/data") else "state.json"
 
 def load_state():
     if os.path.exists(STATE_FILE):
@@ -348,9 +348,7 @@ async def post_init(app):
     app.bot_data["scheduler"] = scheduler
     logger.info("Scheduler started")
 
-def main():
-    state = load_state()
-    
+async def main():
     app = (
         Application.builder()
         .token(TELEGRAM_TOKEN)
@@ -368,7 +366,9 @@ def main():
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle_message))
     
     logger.info("EdgeCoach bot starting...")
-    app.run_polling(drop_pending_updates=True)
+    await app.run_polling(drop_pending_updates=True)
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
+
+
