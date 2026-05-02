@@ -21,7 +21,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "8081354075:AAHi5WZ1Qxgjz7FTE0azo3uku625dBTYt7A")
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
 CLAUDE_API_KEY = os.environ.get("CLAUDE_API_KEY", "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")
 OWNER_CHAT_ID = os.environ.get("OWNER_CHAT_ID", "")
 TIMEZONE = pytz.timezone("Europe/Dublin")
